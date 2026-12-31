@@ -1,10 +1,11 @@
 /* ==========================================================================
    Asmit Gupta: Planet Formation and Interior Evolution Simulation
-   Interactive 4-stage Canvas 2D visualizer for code.html:
-     Stage 0: Pebble drift in a Keplerian protoplanetary disk
-     Stage 1: Runaway accretion, impact flashes, and gap carving
-     Stage 2: Magma ocean and iron-core differentiation (sinking Fe droplets)
-     Stage 3: Dissected rocky planet cutaway (core, mantle layers, crust, convection)
+   Interactive 4-stage Canvas 2D engine for code.html:
+     Stage 0: Dust coagulation, snowline, and pressure-bump pebble trap
+     Stage 1: Runaway accretion, Hill sphere, horseshoe dust, spiral wakes, gap
+     Stage 2: Magma ocean, cooling crustal rafts, and sinking Fe-Ni rain
+     Stage 3: Dissected cutaway interior with mantle convection rolls and dynamo
+   Palette: Deep midnight indigo, terracotta/ember silicates, ice blue, gold core
    ========================================================================== */
 
 (function () {
@@ -23,13 +24,17 @@
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TWO_PI = Math.PI * 2;
-  const STAGE_DURATION = 7.5; // seconds per stage in auto-cycle mode
+  const STAGE_DURATION = 8.0;
+  const DISK_INC = 62 * (Math.PI / 180);
+  const DISK_PA = -12 * (Math.PI / 180);
+  const SNOWLINE_R = 0.66;
+  const EMBRYO_R = 0.52;
 
   const STAGE_TEXT = [
-    'Stage 1 (Disk pebbles): Micron dust grows into pebbles and drifts inward along pressure gradients inside a tilted Keplerian disk.',
-    'Stage 2 (Accretion and gap): A growing embryo captures passing pebbles and planetesimals, heating up from impacts while carving an annular gap in the disk.',
-    'Stage 3 (Differentiation): Intense accretional heat melts the young silicate mantle into a magma ocean while dense iron-nickel droplets sink toward the center.',
-    'Stage 4 (Cutaway interior): Cooling leaves a layered rocky planet with a solid inner core, molten outer core, lower silicate mantle, upper mantle, and thin basaltic crust.'
+    'Disk pebbles: Warm refractory silicates drift inside the water-ice snowline while icy pebbles pile up near the outer pressure bump.',
+    'Accretion and gap: The growing embryo captures planetesimals inside its feeding zone, launches inner and outer Lindblad spiral wakes, and clears an annular gap.',
+    'Differentiation: Accretional heat melts the silicate mantle into a magma ocean while cooling rafts drift above sinking metallic Fe-Ni droplets.',
+    'Cutaway interior: A layered rocky planet with a solid inner core, convecting liquid outer core (dynamo), lower bridgmanite mantle, upper olivine mantle, and basaltic crust.'
   ];
 
   const state = {
@@ -47,68 +52,129 @@
     animId: null
   };
 
+  let bgStars = [];
   let diskDust = [];
-  let spiralDust = [];
+  let horseshoeDust = [];
   let impactors = [];
   let flashes = [];
   let feDroplets = [];
-  let convCells = [];
-  let bgStars = [];
+  let magmaRafts = [];
+  let convRolls = [];
+  let dynamoArcs = [];
 
   function clamp(v, lo, hi) {
     return Math.min(hi, Math.max(lo, v));
   }
 
-  function smoothstep(edge0, edge1, x) {
-    const t = clamp((x - edge0) / Math.max(0.0001, edge1 - edge0), 0, 1);
+  function smoothstep(e0, e1, x) {
+    const t = clamp((x - e0) / Math.max(0.0001, e1 - e0), 0, 1);
     return t * t * (3 - 2 * t);
+  }
+
+  // Temperature-mapped disk dust color: hot ember/terracotta inside snowline, icy blue outside
+  function diskColor(rNorm) {
+    if (rNorm < 0.34) return [242, 146, 78];   // Hot silicate ember
+    if (rNorm < 0.56) return [224, 106, 62];   // Warm terracotta dust
+    if (rNorm < SNOWLINE_R) return [232, 206, 174]; // Pale refractory sand
+    if (rNorm < 0.80) return [134, 188, 232];  // Frost-line ice blue
+    return [96, 146, 204];                     // Outer icy pebbles
+  }
+
+  function buildDiskDust() {
+    diskDust = [];
+    for (let i = 0; i < 820; i++) {
+      let rNorm = 0.14 + Math.pow(Math.random(), 0.94) * 0.84;
+      // Bias a mild density enhancement near the snowline pressure bump
+      if (Math.random() < 0.2) {
+        rNorm = SNOWLINE_R + (Math.random() - 0.5) * 0.08;
+      }
+      diskDust.push({
+        rNorm: clamp(rNorm, 0.14, 0.98),
+        theta: Math.random() * TWO_PI,
+        z: (Math.random() - 0.5) * 0.036 * (0.4 + rNorm),
+        omega: Math.pow(0.5 / Math.max(0.16, rNorm), 1.5) * 0.44,
+        drift: 0.008 + Math.random() * 0.014,
+        size: Math.random() < 0.8 ? 0.8 + Math.random() * 1.15 : 1.7 + Math.random() * 1.2,
+        alpha: 0.2 + Math.random() * 0.55,
+        rgb: diskColor(rNorm)
+      });
+    }
   }
 
   function initPools() {
     bgStars = [];
-    for (let i = 0; i < 120; i++) {
+    const starCols = ['214,228,255', '244,246,252', '255,224,196'];
+    for (let i = 0; i < 150; i++) {
       bgStars.push({
         u: Math.random(),
         v: Math.random(),
-        r: Math.random() > 0.9 ? 1.3 : 0.45 + Math.random() * 0.65,
-        a: 0.14 + Math.random() * 0.34
+        r: Math.random() > 0.92 ? 1.4 : 0.45 + Math.random() * 0.7,
+        a: 0.14 + Math.random() * 0.4,
+        c: starCols[Math.floor(Math.random() * starCols.length)]
       });
     }
 
     buildDiskDust();
 
-    spiralDust = [];
-    for (let i = 0; i < 2; i++) {
-      spiralDust.push({ arm: i === 0 ? 1 : -1 });
+    // L4/L5 co-orbital horseshoe dust clumps around embryo orbit
+    horseshoeDust = [];
+    for (let i = 0; i < 64; i++) {
+      const side = i % 2 === 0 ? 1 : -1;
+      horseshoeDust.push({
+        deltaAng: side * (0.65 + (Math.random() - 0.5) * 0.65),
+        rOff: (Math.random() - 0.5) * 0.045,
+        size: 1.0 + Math.random() * 1.2,
+        alpha: 0.3 + Math.random() * 0.45
+      });
     }
 
     impactors = [];
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 18; i++) {
       impactors.push({
         angle: Math.random() * TWO_PI,
-        dist: 1.4 + Math.random() * 2.2,
-        speed: 0.45 + Math.random() * 0.55,
-        size: 1.6 + Math.random() * 1.8
+        dist: 1.5 + Math.random() * 2.5,
+        speed: 0.5 + Math.random() * 0.65,
+        size: 1.4 + Math.random() * 1.7
       });
     }
 
     flashes = [];
 
     feDroplets = [];
-    for (let i = 0; i < 52; i++) {
+    for (let i = 0; i < 66; i++) {
       feDroplets.push({
         angle: Math.random() * TWO_PI,
-        radius: 0.36 + Math.random() * 0.58,
-        speed: 0.18 + Math.random() * 0.24,
-        size: 1.8 + Math.random() * 2.6
+        radius: 0.34 + Math.random() * 0.62,
+        speed: 0.18 + Math.random() * 0.28,
+        size: 1.6 + Math.random() * 2.5
       });
     }
 
-    convCells = [];
-    for (let i = 0; i < 6; i++) {
-      convCells.push({
-        angle: (i / 6) * Math.PI * 0.48 + 0.06,
-        phase: Math.random() * TWO_PI
+    // Dark cooling basaltic rafts drifting slowly across the molten magma surface
+    magmaRafts = [];
+    for (let i = 0; i < 9; i++) {
+      magmaRafts.push({
+        angle: Math.random() * TWO_PI,
+        radFrac: 0.38 + Math.random() * 0.48,
+        w: 0.12 + Math.random() * 0.14,
+        h: 0.045 + Math.random() * 0.04,
+        rot: Math.random() * TWO_PI,
+        drift: 0.04 + Math.random() * 0.06
+      });
+    }
+
+    // Two paired convective rolls inside the silicate mantle cutaway wedge
+    convRolls = [
+      { rFrac: 0.72, ang: -0.35, radius: 0.12, dir: 1 },
+      { rFrac: 0.72, ang: -1.16, radius: 0.12, dir: -1 }
+    ];
+
+    dynamoArcs = [];
+    for (let i = 0; i < 5; i++) {
+      dynamoArcs.push({
+        rFrac: 0.32 + i * 0.036,
+        phase: Math.random() * TWO_PI,
+        speed: 0.4 + Math.random() * 0.4
       });
     }
   }
@@ -120,30 +186,6 @@
     canvas.width = Math.max(1, Math.round(state.W * state.dpr));
     canvas.height = Math.max(1, Math.round(state.H * state.dpr));
     ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
-  }
-
-  function buildDiskDust() {
-    diskDust = [];
-    const palette = [
-      [201, 162, 107],
-      [115, 182, 156],
-      [122, 176, 201],
-      [182, 198, 192]
-    ];
-    for (let i = 0; i < 680; i++) {
-      const rNorm = 0.16 + Math.pow(Math.random(), 0.95) * 0.82;
-      const col = palette[Math.floor(Math.random() * palette.length)];
-      diskDust.push({
-        rNorm: rNorm,
-        theta: Math.random() * TWO_PI,
-        z: (Math.random() - 0.5) * 0.04,
-        omega: Math.pow(0.55 / Math.max(0.18, rNorm), 1.5) * 0.42,
-        drift: 0.006 + Math.random() * 0.012,
-        size: Math.random() < 0.82 ? 0.8 + Math.random() * 1.1 : 1.7 + Math.random() * 1.1,
-        alpha: 0.18 + Math.random() * 0.52,
-        rgb: col
-      });
-    }
   }
 
   function setStage(idx, manual) {
@@ -185,20 +227,20 @@
     const bg = ctx.createRadialGradient(
       state.W * 0.5,
       state.H * 0.5,
-      16,
+      20,
       state.W * 0.5,
       state.H * 0.5,
-      Math.hypot(state.W, state.H) * 0.65
+      Math.hypot(state.W, state.H) * 0.68
     );
-    bg.addColorStop(0, '#182522');
-    bg.addColorStop(0.55, '#101816');
-    bg.addColorStop(1, '#0b100f');
+    bg.addColorStop(0, '#161c2e');
+    bg.addColorStop(0.55, '#0d121f');
+    bg.addColorStop(1, '#080b13');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, state.W, state.H);
 
     for (let i = 0; i < bgStars.length; i++) {
       const s = bgStars[i];
-      ctx.fillStyle = `rgba(222, 236, 230, ${s.a})`;
+      ctx.fillStyle = `rgba(${s.c}, ${s.a})`;
       ctx.beginPath();
       ctx.arc(s.u * state.W, s.v * state.H, s.r, 0, TWO_PI);
       ctx.fill();
@@ -206,17 +248,15 @@
   }
 
   function projectDisk(rNorm, theta, zNorm, cx, cy, diskR) {
-    const inc = 64 * (Math.PI / 180);
-    const pa = -11 * (Math.PI / 180);
     const x0 = rNorm * diskR * Math.cos(theta);
     const y0 = rNorm * diskR * Math.sin(theta);
     const z0 = zNorm * diskR;
 
-    const y1 = y0 * Math.cos(inc) - z0 * Math.sin(inc);
-    const z1 = y0 * Math.sin(inc) + z0 * Math.cos(inc);
+    const y1 = y0 * Math.cos(DISK_INC) - z0 * Math.sin(DISK_INC);
+    const z1 = y0 * Math.sin(DISK_INC) + z0 * Math.cos(DISK_INC);
     return {
-      x: cx + (x0 * Math.cos(pa) - y1 * Math.sin(pa)),
-      y: cy + (x0 * Math.sin(pa) + y1 * Math.cos(pa)),
+      x: cx + (x0 * Math.cos(DISK_PA) - y1 * Math.sin(DISK_PA)),
+      y: cy + (x0 * Math.sin(DISK_PA) + y1 * Math.cos(DISK_PA)),
       z: z1
     };
   }
@@ -224,57 +264,78 @@
   function drawDiskStage(dt, isAccretion) {
     const cx = state.W * 0.5;
     const cy = state.H * 0.52;
-    const diskR = clamp(Math.min(state.W * 0.44, state.H * 0.82), 140, 440);
-    const embryoOrbit = 0.56;
-    const gapProgress = isAccretion ? clamp(0.28 + state.stageTime * 0.14, 0.28, 1) : 0.0;
-    const gapHalf = 0.11 * gapProgress;
+    const diskR = clamp(Math.min(state.W * 0.45, state.H * 0.84), 145, 460);
+    const gapProgress = isAccretion ? (state.paused ? 0.9 : clamp(0.32 + state.stageTime * 0.14, 0.32, 1)) : 0;
+    const gapHalf = 0.115 * gapProgress;
+    const embryoAngle = state.totalTime * 0.4;
 
-    // Soft disk gas continuum
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(-11 * (Math.PI / 180));
-    ctx.scale(1, Math.cos(64 * (Math.PI / 180)));
+    ctx.rotate(DISK_PA);
+    ctx.scale(1, Math.cos(DISK_INC));
 
-    const grad = ctx.createRadialGradient(0, 0, diskR * 0.09, 0, 0, diskR);
-    grad.addColorStop(0, 'rgba(220, 184, 132, 0.34)');
-    grad.addColorStop(0.32, 'rgba(201, 162, 107, 0.16)');
-    grad.addColorStop(0.68, 'rgba(115, 182, 156, 0.08)');
-    grad.addColorStop(1, 'rgba(13, 19, 18, 0)');
+    // Radial thermal disk continuum (hot terracotta inside snowline -> ice blue outside)
+    const grad = ctx.createRadialGradient(0, 0, diskR * 0.08, 0, 0, diskR);
+    grad.addColorStop(0, 'rgba(248, 168, 92, 0.46)');
+    grad.addColorStop(0.28, 'rgba(218, 96, 56, 0.24)');
+    grad.addColorStop(0.62, 'rgba(224, 186, 146, 0.12)');
+    grad.addColorStop(0.72, 'rgba(116, 178, 232, 0.16)');
+    grad.addColorStop(1, 'rgba(14, 22, 42, 0)');
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(0, 0, diskR, 0, TWO_PI);
     ctx.fill();
 
-    // Subtle snowline reference ring
-    ctx.strokeStyle = 'rgba(122, 176, 201, 0.22)';
-    ctx.setLineDash([4, 6]);
-    ctx.lineWidth = 1;
+    // Subtle pressure-bump dust accumulation band outside snowline
+    ctx.strokeStyle = 'rgba(138, 198, 242, 0.18)';
+    ctx.lineWidth = diskR * 0.045;
     ctx.beginPath();
-    ctx.arc(0, 0, diskR * 0.68, 0, TWO_PI);
+    ctx.arc(0, 0, diskR * (SNOWLINE_R + 0.03), 0, TWO_PI);
+    ctx.stroke();
+
+    // Crisp water-ice snowline circle
+    ctx.strokeStyle = 'rgba(164, 212, 248, 0.48)';
+    ctx.setLineDash([4, 6]);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(0, 0, diskR * SNOWLINE_R, 0, TWO_PI);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Carve dark annular gap during accretion stage
+    // Annular cleared gap + bright Lindblad spiral density wakes in accretion stage
     if (isAccretion && gapHalf > 0.01) {
-      ctx.strokeStyle = `rgba(11, 16, 15, ${0.65 * gapProgress})`;
+      ctx.strokeStyle = `rgba(8, 11, 19, ${0.78 * gapProgress})`;
       ctx.lineWidth = diskR * gapHalf * 1.9;
       ctx.beginPath();
-      ctx.arc(0, 0, diskR * embryoOrbit, 0, TWO_PI);
+      ctx.arc(0, 0, diskR * EMBRYO_R, 0, TWO_PI);
       ctx.stroke();
 
-      // Lindblad spiral wakes launched by protoplanet
-      const embryoAngle = state.totalTime * 0.42;
-      ctx.strokeStyle = `rgba(220, 184, 132, ${0.26 * gapProgress})`;
-      ctx.lineWidth = 1.4;
-      for (let s = 0; s < spiralDust.length; s++) {
-        const arm = spiralDust[s].arm;
+      // Gap rim bright rings (material piling up at pressure maxima)
+      ctx.strokeStyle = `rgba(240, 152, 92, ${0.32 * gapProgress})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, diskR * (EMBRYO_R - gapHalf), 0, TWO_PI);
+      ctx.stroke();
+
+      ctx.strokeStyle = `rgba(142, 198, 242, ${0.28 * gapProgress})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, diskR * (EMBRYO_R + gapHalf), 0, TWO_PI);
+      ctx.stroke();
+
+      // Inner and outer Lindblad spiral wakes
+      for (const arm of [-1, 1]) {
+        ctx.strokeStyle = arm < 0
+          ? `rgba(248, 168, 98, ${0.42 * gapProgress})`
+          : `rgba(146, 204, 248, ${0.36 * gapProgress})`;
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
         let started = false;
-        for (let k = 0; k <= 34; k++) {
-          const f = k / 34;
-          const rr = embryoOrbit + arm * f * 0.34;
-          if (rr < 0.18 || rr > 0.98) continue;
-          const ang = embryoAngle + arm * Math.pow(f, 1.15) * 2.1;
+        for (let k = 0; k <= 40; k++) {
+          const f = k / 40;
+          const rr = EMBRYO_R + arm * f * 0.36;
+          if (rr < 0.16 || rr > 0.98) continue;
+          const ang = embryoAngle + arm * Math.pow(f, 1.12) * 2.25;
           const px = diskR * rr * Math.cos(ang);
           const py = diskR * rr * Math.sin(ang);
           if (!started) {
@@ -289,99 +350,132 @@
     }
     ctx.restore();
 
-    // Update and draw back half of disk pebbles
+    // Update and draw back half of disk dust
     const projCache = new Array(diskDust.length);
     for (let i = 0; i < diskDust.length; i++) {
       const p = diskDust[i];
       p.theta = (p.theta + p.omega * dt) % TWO_PI;
       if (!isAccretion) {
         p.rNorm -= p.drift * dt;
-        if (p.rNorm < 0.16) p.rNorm = 0.96;
+        if (p.rNorm < 0.14) p.rNorm = 0.96;
+        // Re-evaluate thermal tint smoothly as pebbles cross snowline
+        p.rgb = diskColor(p.rNorm);
       } else {
-        const dr = p.rNorm - embryoOrbit;
+        const dr = p.rNorm - EMBRYO_R;
         if (Math.abs(dr) < gapHalf) {
-          p.rNorm = dr < 0 ? embryoOrbit - gapHalf - 0.01 : embryoOrbit + gapHalf + 0.01;
+          p.rNorm = dr < 0 ? EMBRYO_R - gapHalf - 0.01 : EMBRYO_R + gapHalf + 0.01;
+          p.rgb = diskColor(p.rNorm);
         }
       }
       const pt = projectDisk(p.rNorm, p.theta, p.z, cx, cy, diskR);
       projCache[i] = pt;
       if (pt.z < 0) {
-        ctx.fillStyle = `rgba(${p.rgb[0]}, ${p.rgb[1]}, ${p.rgb[2]}, ${p.alpha * 0.58})`;
+        ctx.fillStyle = `rgba(${p.rgb[0]}, ${p.rgb[1]}, ${p.rgb[2]}, ${p.alpha * 0.56})`;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, p.size * 0.85, 0, TWO_PI);
         ctx.fill();
       }
     }
 
-    // Central young star
-    const starR = clamp(diskR * 0.085, 16, 30);
-    const sCorona = ctx.createRadialGradient(cx, cy, starR * 0.3, cx, cy, starR * 3.1);
-    sCorona.addColorStop(0, 'rgba(232, 200, 146, 0.45)');
-    sCorona.addColorStop(0.45, 'rgba(201, 162, 107, 0.14)');
-    sCorona.addColorStop(1, 'rgba(201, 162, 107, 0)');
+    // L4/L5 horseshoe co-orbital dust in accretion stage
+    if (isAccretion) {
+      for (let i = 0; i < horseshoeDust.length; i++) {
+        const h = horseshoeDust[i];
+        const pt = projectDisk(EMBRYO_R + h.rOff, embryoAngle + h.deltaAng, 0, cx, cy, diskR);
+        ctx.fillStyle = `rgba(244, 198, 134, ${h.alpha * gapProgress})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, h.size, 0, TWO_PI);
+        ctx.fill();
+      }
+    }
+
+    // Central T-Tauri young star with crisp warm corona
+    const starR = clamp(diskR * 0.088, 16, 30);
+    const sCorona = ctx.createRadialGradient(cx, cy, starR * 0.35, cx, cy, starR * 3.4);
+    sCorona.addColorStop(0, 'rgba(255, 224, 168, 0.52)');
+    sCorona.addColorStop(0.38, 'rgba(232, 118, 62, 0.2)');
+    sCorona.addColorStop(1, 'rgba(232, 118, 62, 0)');
     ctx.fillStyle = sCorona;
     ctx.beginPath();
-    ctx.arc(cx, cy, starR * 3.1, 0, TWO_PI);
+    ctx.arc(cx, cy, starR * 3.4, 0, TWO_PI);
     ctx.fill();
 
-    const sGrad = ctx.createRadialGradient(cx - starR * 0.2, cy - starR * 0.2, 2, cx, cy, starR);
-    sGrad.addColorStop(0, '#fff7e4');
-    sGrad.addColorStop(0.45, '#d8b076');
-    sGrad.addColorStop(1, '#7a5228');
+    const sGrad = ctx.createRadialGradient(cx - starR * 0.22, cy - starR * 0.22, 2, cx, cy, starR);
+    sGrad.addColorStop(0, '#fffaf0');
+    sGrad.addColorStop(0.45, '#f5c074');
+    sGrad.addColorStop(1, '#b84b24');
     ctx.fillStyle = sGrad;
     ctx.beginPath();
     ctx.arc(cx, cy, starR, 0, TWO_PI);
     ctx.fill();
 
-    // Growing protoplanet embryo in Stage 2
+    // Growing protoplanet embryo, Hill sphere feeding zone, and impact flashes
     if (isAccretion) {
-      const embAng = state.totalTime * 0.42;
-      const embPos = projectDisk(embryoOrbit, embAng, 0, cx, cy, diskR);
-      const embR = clamp(diskR * (0.025 + gapProgress * 0.02), 7, 15);
+      const embPos = projectDisk(EMBRYO_R, embryoAngle, 0, cx, cy, diskR);
+      const embR = clamp(diskR * (0.026 + gapProgress * 0.02), 8, 16);
 
-      // Incoming planetesimals and impact flashes (bounded pool)
+      // Dashed Hill-sphere feeding zone
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 210, 152, 0.45)';
+      ctx.setLineDash([3, 5]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(embPos.x, embPos.y, embR * 2.55, 0, TWO_PI);
+      ctx.stroke();
+      ctx.restore();
+
+      // Incoming planetesimals with glowing molten entry streaks
       for (let i = 0; i < impactors.length; i++) {
         const im = impactors[i];
         im.dist -= im.speed * dt;
-        if (im.dist <= 0.12) {
+        if (im.dist <= 0.08) {
           if (flashes.length < 18) {
             flashes.push({
-              x: embPos.x + Math.cos(im.angle) * embR * 0.7,
-              y: embPos.y + Math.sin(im.angle) * embR * 0.7,
+              x: embPos.x + Math.cos(im.angle) * embR * 0.65,
+              y: embPos.y + Math.sin(im.angle) * embR * 0.65,
               age: 0,
               life: 0.48
             });
           }
           im.angle = Math.random() * TWO_PI;
-          im.dist = 1.9 + Math.random() * 2.1;
+          im.dist = 2.0 + Math.random() * 2.2;
         }
         const ix = embPos.x + Math.cos(im.angle) * (embR + im.dist * 14);
         const iy = embPos.y + Math.sin(im.angle) * (embR + im.dist * 14);
-        ctx.fillStyle = 'rgba(220, 184, 132, 0.75)';
+        const tx = embPos.x + Math.cos(im.angle) * (embR + (im.dist + 0.45) * 14);
+        const ty = embPos.y + Math.sin(im.angle) * (embR + (im.dist + 0.45) * 14);
+
+        ctx.strokeStyle = 'rgba(255, 192, 118, 0.5)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(ix, iy);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffe1b2';
         ctx.beginPath();
         ctx.arc(ix, iy, im.size, 0, TWO_PI);
         ctx.fill();
       }
 
-      // Accretional heat halo
-      const halo = ctx.createRadialGradient(embPos.x, embPos.y, embR * 0.4, embPos.x, embPos.y, embR * 2.8);
-      halo.addColorStop(0, 'rgba(232, 168, 102, 0.55)');
-      halo.addColorStop(1, 'rgba(232, 168, 102, 0)');
+      // Accretional thermal glow + embryo body
+      const halo = ctx.createRadialGradient(embPos.x, embPos.y, embR * 0.4, embPos.x, embPos.y, embR * 2.9);
+      halo.addColorStop(0, 'rgba(242, 134, 68, 0.65)');
+      halo.addColorStop(1, 'rgba(242, 134, 68, 0)');
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(embPos.x, embPos.y, embR * 2.8, 0, TWO_PI);
+      ctx.arc(embPos.x, embPos.y, embR * 2.9, 0, TWO_PI);
       ctx.fill();
 
-      const eGrad = ctx.createRadialGradient(embPos.x - embR * 0.3, embPos.y - embR * 0.25, 1, embPos.x, embPos.y, embR);
-      eGrad.addColorStop(0, '#ffe4b8');
-      eGrad.addColorStop(0.55, '#c9884f');
-      eGrad.addColorStop(1, '#58321b');
+      const eGrad = ctx.createRadialGradient(embPos.x - embR * 0.25, embPos.y - embR * 0.25, 1, embPos.x, embPos.y, embR);
+      eGrad.addColorStop(0, '#fff0c4');
+      eGrad.addColorStop(0.5, '#df6d34');
+      eGrad.addColorStop(1, '#4f1b13');
       ctx.fillStyle = eGrad;
       ctx.beginPath();
       ctx.arc(embPos.x, embPos.y, embR, 0, TWO_PI);
       ctx.fill();
 
-      // Impact ring flashes
       for (let i = flashes.length - 1; i >= 0; i--) {
         const fl = flashes[i];
         fl.age += dt;
@@ -390,192 +484,213 @@
           continue;
         }
         const f = fl.age / fl.life;
-        ctx.strokeStyle = `rgba(255, 224, 164, ${(1 - f) * 0.85})`;
+        ctx.strokeStyle = `rgba(255, 228, 178, ${(1 - f) * 0.9})`;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.arc(fl.x, fl.y, 2 + f * 16, 0, TWO_PI);
+        ctx.arc(fl.x, fl.y, 2 + f * 18, 0, TWO_PI);
         ctx.stroke();
       }
     }
 
-    // Front half of disk pebbles
+    // Front half of disk dust
     for (let i = 0; i < diskDust.length; i++) {
       const p = diskDust[i];
       const pt = projCache[i];
       if (pt.z >= 0) {
-        ctx.fillStyle = `rgba(${p.rgb[0]}, ${p.rgb[1]}, ${p.rgb[2]}, ${Math.min(0.92, p.alpha * 1.15)})`;
+        ctx.fillStyle = `rgba(${p.rgb[0]}, ${p.rgb[1]}, ${p.rgb[2]}, ${Math.min(0.95, p.alpha * 1.15)})`;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, p.size, 0, TWO_PI);
         ctx.fill();
       }
     }
 
-    // Minimal canvas labels
+    // Labels
     ctx.font = '500 12px "IBM Plex Sans", system-ui, sans-serif';
-    ctx.fillStyle = '#bed0ca';
     ctx.textAlign = 'left';
-    const snowPt = projectDisk(0.68, -0.55, 0, cx, cy, diskR);
-    ctx.fillText('Water ice snowline', snowPt.x + 8, snowPt.y);
-    if (isAccretion) {
-      const embLabelPt = projectDisk(embryoOrbit, state.totalTime * 0.42, 0, cx, cy, diskR);
-      ctx.fillText('Growing protoplanet', embLabelPt.x + 16, embLabelPt.y - 10);
+    const snowPt = projectDisk(SNOWLINE_R, -0.52, 0, cx, cy, diskR);
+    ctx.fillStyle = '#a8d2f4';
+    ctx.fillText('Water-ice snowline', snowPt.x + 8, snowPt.y);
+
+    if (isAccretion && state.W > 540) {
+      const embLabel = projectDisk(EMBRYO_R, embryoAngle, 0, cx, cy, diskR);
+      ctx.fillStyle = '#ffe0b8';
+      ctx.fillText('Feeding zone (Hill sphere)', embLabel.x + 22, embLabel.y - 12);
     }
   }
 
-  function drawMagmaOceanStage(dt) {
-    const cx = state.W * 0.5;
-    const cy = state.H * 0.51;
-    const R = clamp(Math.min(state.W * 0.25, state.H * 0.36), 88, 158);
-    const coreGrowth = state.paused ? 0.72 : smoothstep(0, 5.5, state.stageTime);
-    const coreR = R * (0.14 + 0.34 * coreGrowth);
-
-    // Thermal atmosphere / silicate vapor halo
-    const atmo = ctx.createRadialGradient(cx, cy, R * 0.85, cx, cy, R * 1.45);
-    atmo.addColorStop(0, 'rgba(218, 148, 86, 0.34)');
-    atmo.addColorStop(1, 'rgba(218, 148, 86, 0)');
-    ctx.fillStyle = atmo;
+  function drawCallout(x1, y1, x2, y2, text, color) {
+    ctx.strokeStyle = 'rgba(208, 222, 240, 0.55)';
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.arc(cx, cy, R * 1.45, 0, TWO_PI);
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2 - 10, y2);
+    ctx.lineTo(x2 - 2, y2);
+    ctx.stroke();
+
+    ctx.fillStyle = color || '#eef3fa';
+    ctx.beginPath();
+    ctx.arc(x1, y1, 2.4, 0, TWO_PI);
     ctx.fill();
 
-    // Molten silicate magma ocean shell
-    const magma = ctx.createRadialGradient(cx - R * 0.16, cy - R * 0.18, R * 0.08, cx, cy, R);
-    magma.addColorStop(0, '#ffd08e');
-    magma.addColorStop(0.42, '#c86b3a');
-    magma.addColorStop(0.84, '#6d2c1b');
-    magma.addColorStop(1, '#2b1815');
+    ctx.fillStyle = '#e4ecf7';
+    ctx.fillText(text, x2 + 4, y2 + 4);
+  }
+
+  function drawMagmaOceanStage(dt) {
+    const cx = state.W > 760 ? state.W * 0.44 : state.W * 0.5;
+    const cy = state.H * 0.51;
+    const R = clamp(Math.min(state.W * 0.25, state.H * 0.37), 88, 160);
+    const coreGrowth = state.paused ? 0.72 : smoothstep(0, 5.8, state.stageTime);
+    const coreR = R * (0.14 + 0.34 * coreGrowth);
+
+    // Incandescent silicate vapor envelope
+    const atmo = ctx.createRadialGradient(cx, cy, R * 0.85, cx, cy, R * 1.5);
+    atmo.addColorStop(0, 'rgba(232, 108, 48, 0.4)');
+    atmo.addColorStop(0.5, 'rgba(182, 58, 38, 0.14)');
+    atmo.addColorStop(1, 'rgba(182, 58, 38, 0)');
+    ctx.fillStyle = atmo;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 1.5, 0, TWO_PI);
+    ctx.fill();
+
+    // Molten crimson-amber magma ocean sphere
+    const magma = ctx.createRadialGradient(cx - R * 0.16, cy - R * 0.16, R * 0.08, cx, cy, R);
+    magma.addColorStop(0, '#ffd480');
+    magma.addColorStop(0.38, '#e0602c');
+    magma.addColorStop(0.82, '#751f18');
+    magma.addColorStop(1, '#261114');
     ctx.fillStyle = magma;
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TWO_PI);
     ctx.fill();
 
-    // Animated cooling crust cracks
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, R * 0.99, 0, TWO_PI);
     ctx.clip();
 
-    // Sinking metallic Fe-Ni droplets migrating radially to center
+    // Drifting dark cooling basaltic crust rafts
+    for (let i = 0; i < magmaRafts.length; i++) {
+      const rf = magmaRafts[i];
+      rf.angle += rf.drift * dt;
+      const rx = cx + Math.cos(rf.angle) * R * rf.radFrac;
+      const ry = cy + Math.sin(rf.angle) * R * rf.radFrac;
+      ctx.save();
+      ctx.translate(rx, ry);
+      ctx.rotate(rf.rot + state.totalTime * 0.05);
+      ctx.fillStyle = 'rgba(34, 24, 30, 0.62)';
+      ctx.strokeStyle = 'rgba(255, 168, 92, 0.4)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, R * rf.w, R * rf.h, 0, 0, TWO_PI);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Sinking metallic silver-blue Fe-Ni droplets with inward drag wakes
     for (let i = 0; i < feDroplets.length; i++) {
       const d = feDroplets[i];
       d.radius -= d.speed * dt;
-      d.angle += 0.09 * dt;
+      d.angle += 0.08 * dt;
       if (d.radius < (coreR / R) * 0.92) {
-        d.radius = 0.82 + Math.random() * 0.14;
+        d.radius = 0.84 + Math.random() * 0.14;
         d.angle = Math.random() * TWO_PI;
       }
       const dx = cx + Math.cos(d.angle) * R * d.radius;
       const dy = cy + Math.sin(d.angle) * R * d.radius;
-      const tailX = cx + Math.cos(d.angle) * R * (d.radius + 0.06);
-      const tailY = cy + Math.sin(d.angle) * R * (d.radius + 0.06);
+      const tx = cx + Math.cos(d.angle) * R * (d.radius + 0.075);
+      const ty = cy + Math.sin(d.angle) * R * (d.radius + 0.075);
 
-      ctx.strokeStyle = 'rgba(232, 238, 236, 0.35)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(168, 212, 246, 0.5)';
+      ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.moveTo(tailX, tailY);
+      ctx.moveTo(tx, ty);
       ctx.lineTo(dx, dy);
       ctx.stroke();
 
-      ctx.fillStyle = '#d6dce2';
+      ctx.fillStyle = '#d4e8fa';
       ctx.beginPath();
       ctx.arc(dx, dy, d.size, 0, TWO_PI);
       ctx.fill();
     }
 
-    // Growing metallic core
+    // Dense growing white-gold iron core
     const coreGrad = ctx.createRadialGradient(cx - coreR * 0.2, cy - coreR * 0.2, 2, cx, cy, coreR);
-    coreGrad.addColorStop(0, '#fff2cf');
-    coreGrad.addColorStop(0.65, '#c9a26b');
-    coreGrad.addColorStop(1, '#7a5a32');
+    coreGrad.addColorStop(0, '#fff7dc');
+    coreGrad.addColorStop(0.6, '#ebb960');
+    coreGrad.addColorStop(1, '#9c5a22');
     ctx.fillStyle = coreGrad;
     ctx.beginPath();
     ctx.arc(cx, cy, coreR, 0, TWO_PI);
     ctx.fill();
     ctx.restore();
 
-    ctx.strokeStyle = 'rgba(232, 210, 174, 0.45)';
+    ctx.strokeStyle = 'rgba(255, 206, 152, 0.45)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TWO_PI);
     ctx.stroke();
 
-    // Clean labels
     ctx.font = '500 12px "IBM Plex Sans", system-ui, sans-serif';
-    ctx.fillStyle = '#e8eeec';
-    ctx.textAlign = 'left';
-    const labelX = cx + R + 22;
-    if (state.W > 560) {
-      drawCallout(cx + coreR * 0.72, cy, labelX, cy - 26, 'Growing Fe-Ni core');
-      drawCallout(cx + R * 0.62, cy + R * 0.46, labelX, cy + 36, 'Molten silicate magma ocean');
+    if (state.W > 760) {
+      ctx.textAlign = 'left';
+      const lx = cx + R + 30;
+      drawCallout(cx + R * 0.58, cy - R * 0.62, lx, cy - R * 0.52, 'Cooling basaltic rafts', '#ffd28c');
+      drawCallout(cx + R * 0.72, cy - R * 0.08, lx, cy - R * 0.06, 'Sinking Fe-Ni rain', '#a8d2f4');
+      drawCallout(cx + coreR * 0.68, cy + coreR * 0.35, lx, cy + R * 0.38, 'Growing Fe-Ni core', '#fff0c2');
     } else {
       ctx.textAlign = 'center';
-      ctx.fillText('Sinking Fe-Ni droplets feed the growing core', cx, cy + R + 28);
+      ctx.fillStyle = '#dce6f4';
+      ctx.fillText('Sinking Fe-Ni rain feeds the dense central core', cx, cy + R + 28);
     }
-  }
-
-  function drawCallout(x1, y1, x2, y2, text) {
-    ctx.strokeStyle = 'rgba(190, 208, 202, 0.5)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2 - 8, y2);
-    ctx.lineTo(x2 - 2, y2);
-    ctx.stroke();
-
-    ctx.fillStyle = '#e8eeec';
-    ctx.beginPath();
-    ctx.arc(x1, y1, 2.2, 0, TWO_PI);
-    ctx.fill();
-
-    ctx.fillText(text, x2 + 4, y2 + 4);
   }
 
   function drawCutawayStage() {
     const wide = state.W > 820;
     const cx = wide ? state.W * 0.38 : state.W * 0.5;
     const cy = state.H * 0.51;
-    const R = clamp(Math.min(state.W * 0.25, state.H * 0.37), 88, 162);
+    const R = clamp(Math.min(state.W * 0.25, state.H * 0.38), 88, 166);
 
-    // Outer rocky basaltic crust sphere
-    const surfaceGrad = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.28, R * 0.08, cx, cy, R);
-    surfaceGrad.addColorStop(0, '#5a6e69');
-    surfaceGrad.addColorStop(0.55, '#2b3936');
-    surfaceGrad.addColorStop(1, '#121917');
-    ctx.fillStyle = surfaceGrad;
+    // Outer rocky basaltic planet sphere with oblique directional lighting
+    const surf = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.08, cx, cy, R);
+    surf.addColorStop(0, '#6a7482');
+    surf.addColorStop(0.55, '#303946');
+    surf.addColorStop(1, '#121721');
+    ctx.fillStyle = surf;
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TWO_PI);
     ctx.fill();
 
-    // Subtle shaded planetary banding outside cutaway
+    // Subtle shaded crustal relief bands on outer hemisphere
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TWO_PI);
     ctx.clip();
     for (let k = -2; k <= 2; k++) {
-      ctx.strokeStyle = 'rgba(201, 162, 107, 0.08)';
+      ctx.strokeStyle = 'rgba(138, 164, 78, 0.09)';
       ctx.lineWidth = 14;
       ctx.beginPath();
-      ctx.ellipse(cx, cy + k * R * 0.28, R * 1.1, R * 0.16, -0.18, 0, TWO_PI);
+      ctx.ellipse(cx, cy + k * R * 0.28, R * 1.15, R * 0.14, -0.18, 0, TWO_PI);
       ctx.stroke();
     }
     ctx.restore();
 
-    // Quarter-wedge cutaway (top-right quadrant) revealing layered interior
+    // Quarter-wedge cutaway (top-right quadrant) with textbook geological layers
     const startAng = -Math.PI * 0.5;
     const endAng = 0;
-
     const layers = [
-      { r: 1.0,  c1: '#6c7c77', c2: '#3f4c48', name: 'Basaltic crust' },
-      { r: 0.94, c1: '#73b69c', c2: '#3d6f5f', name: 'Upper mantle (olivine, pyroxene)' },
-      { r: 0.78, c1: '#538a7c', c2: '#2d524c', name: 'Lower mantle (bridgmanite)' },
-      { r: 0.52, c1: '#d9a45f', c2: '#9a6830', name: 'Liquid outer Fe-Ni core' },
-      { r: 0.26, c1: '#fff1cc', c2: '#e2be82', name: 'Solid inner Fe-Ni core' }
+      { r: 1.00, c1: '#6e7884', c2: '#39414a' }, // Basaltic crust
+      { r: 0.94, c1: '#95b258', c2: '#4d612a' }, // Upper mantle (olivine, pyroxene)
+      { r: 0.78, c1: '#c85842', c2: '#73261d' }, // Lower mantle (bridgmanite, ferropericlase)
+      { r: 0.52, c1: '#ef8836', c2: '#a84418' }, // Liquid outer Fe-Ni core
+      { r: 0.26, c1: '#fff3c8', c2: '#e2b24e' }  // Solid inner Fe-Ni core
     ];
 
     for (let i = 0; i < layers.length; i++) {
       const ly = layers[i];
       const lr = R * ly.r;
-      const g = ctx.createRadialGradient(cx, cy, lr * 0.12, cx, cy, lr);
+      const g = ctx.createRadialGradient(cx, cy, lr * 0.1, cx, cy, lr);
       g.addColorStop(0, ly.c1);
       g.addColorStop(1, ly.c2);
       ctx.fillStyle = g;
@@ -584,55 +699,82 @@
       ctx.arc(cx, cy, lr, startAng, endAng);
       ctx.closePath();
       ctx.fill();
-
-      ctx.strokeStyle = 'rgba(13, 19, 18, 0.5)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
     }
 
-    // Gentle animated mantle convection plumes inside the cutaway wedge
+    // Seismic boundary dashed arcs (upper/lower mantle transition and CMB)
     ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, R * 0.92, startAng, endAng);
-    ctx.closePath();
-    ctx.clip();
-
-    for (let i = 0; i < convCells.length; i++) {
-      const cell = convCells[i];
-      const flow = (state.totalTime * 0.42 + cell.phase) % TWO_PI;
-      const ang = -cell.angle;
-      const rLoop = R * (0.64 + 0.14 * Math.sin(flow));
-      const px = cx + Math.cos(ang) * rLoop;
-      const py = cy + Math.sin(ang) * rLoop;
-      const alpha = 0.2 + 0.22 * (0.5 + 0.5 * Math.cos(flow));
-      ctx.fillStyle = `rgba(220, 184, 132, ${alpha})`;
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = 'rgba(255, 244, 224, 0.42)';
+    ctx.lineWidth = 1;
+    for (const bFrac of [0.78, 0.52]) {
       ctx.beginPath();
-      ctx.arc(px, py, 2.2, 0, TWO_PI);
-      ctx.fill();
+      ctx.arc(cx, cy, R * bFrac, startAng, endAng);
+      ctx.stroke();
     }
     ctx.restore();
 
-    // Subtle crisp bevel rim along cutaway edges
-    ctx.strokeStyle = 'rgba(232, 238, 236, 0.55)';
-    ctx.lineWidth = 1.25;
+    // Animated mantle convection rolls and liquid-core dynamo swirl arcs
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, R * 0.93, startAng, endAng);
+    ctx.closePath();
+    ctx.clip();
+
+    // Twin mantle convection loops
+    for (let i = 0; i < convRolls.length; i++) {
+      const roll = convRolls[i];
+      const rx = cx + Math.cos(roll.ang) * R * roll.rFrac;
+      const ry = cy + Math.sin(roll.ang) * R * roll.rFrac;
+      const cr = R * roll.radius;
+      ctx.strokeStyle = 'rgba(255, 214, 152, 0.34)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(rx, ry, cr, 0, TWO_PI);
+      ctx.stroke();
+
+      for (let d = 0; d < 3; d++) {
+        const a = state.totalTime * 0.85 * roll.dir + (d * TWO_PI) / 3;
+        ctx.fillStyle = 'rgba(255, 232, 184, 0.82)';
+        ctx.beginPath();
+        ctx.arc(rx + Math.cos(a) * cr, ry + Math.sin(a) * cr, 2.2, 0, TWO_PI);
+        ctx.fill();
+      }
+    }
+
+    // Liquid outer core dynamo flow arcs
+    for (let i = 0; i < dynamoArcs.length; i++) {
+      const da = dynamoArcs[i];
+      const a0 = -Math.PI * 0.46 + 0.08 * Math.sin(state.totalTime * da.speed + da.phase);
+      const span = 0.24;
+      ctx.strokeStyle = 'rgba(255, 240, 194, 0.48)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * da.rFrac, a0, a0 + span);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Crisp cutaway edge highlight
+    ctx.strokeStyle = 'rgba(232, 240, 250, 0.65)';
+    ctx.lineWidth = 1.3;
     ctx.beginPath();
     ctx.moveTo(cx, cy - R);
     ctx.lineTo(cx, cy);
     ctx.lineTo(cx + R, cy);
     ctx.stroke();
 
-    // Clean callout labels on wide screens
+    // Strictly monotonic non-crossing callouts on wide viewports
     ctx.font = '500 12px "IBM Plex Sans", system-ui, sans-serif';
     if (wide) {
       ctx.textAlign = 'left';
       const tx = cx + R + 36;
       const anchors = [
-        { ang: -1.25, rFrac: 0.97, ly: cy - R * 0.88, label: 'Basaltic crust' },
-        { ang: -0.78, rFrac: 0.86, ly: cy - R * 0.56, label: 'Upper mantle (olivine, pyroxene)' },
-        { ang: -0.46, rFrac: 0.66, ly: cy - R * 0.24, label: 'Lower mantle (bridgmanite)' },
-        { ang: -0.30, rFrac: 0.40, ly: cy + R * 0.08, label: 'Liquid outer Fe-Ni core' },
-        { ang: -0.12, rFrac: 0.14, ly: cy + R * 0.36, label: 'Solid inner Fe-Ni core' }
+        { ang: -1.25, rFrac: 0.97, ly: cy - R * 0.88, label: 'Basaltic crust', dot: '#a8b6c8' },
+        { ang: -0.78, rFrac: 0.86, ly: cy - R * 0.56, label: 'Upper mantle (olivine, pyroxene)', dot: '#a6c866' },
+        { ang: -0.46, rFrac: 0.66, ly: cy - R * 0.24, label: 'Lower mantle (bridgmanite)', dot: '#e06a52' },
+        { ang: -0.30, rFrac: 0.40, ly: cy + R * 0.08, label: 'Liquid outer Fe-Ni core (dynamo)', dot: '#f5a04a' },
+        { ang: -0.12, rFrac: 0.14, ly: cy + R * 0.36, label: 'Solid inner Fe-Ni core', dot: '#fff3c8' }
       ];
       for (let i = 0; i < anchors.length; i++) {
         const a = anchors[i];
@@ -641,12 +783,13 @@
           cy + Math.sin(a.ang) * R * a.rFrac,
           tx,
           a.ly,
-          a.label
+          a.label,
+          a.dot
         );
       }
     } else {
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#bed0ca';
+      ctx.fillStyle = '#dce6f4';
       ctx.fillText('Cutaway: inner core, outer core, lower/upper mantle, crust', cx, cy + R + 28);
     }
   }
