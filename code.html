@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code: Asmit Gupta</title>
+  <meta name="description" content="Scientific scripts, photometry pipelines, and petrology visualizers written by Asmit Gupta.">
+  <meta name="theme-color" content="#0c1017">
+  <link rel="icon" type="image/jpeg" href="assets/images/profile/asmit-gupta.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header solid" id="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand">Asmit Gupta</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="code.html" aria-current="page">Code</a></li>
+          <li><a href="life.html">Life</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="photography.html">Photography</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="nav-cv" aria-label="Download official CV PDF">CV (PDF)</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line class="line-top" x1="3" y1="5.5" x2="17" y2="5.5"></line>
+            <line class="line-mid" x1="3" y1="10" x2="17" y2="10"></line>
+            <line class="line-bot" x1="3" y1="14.5" x2="17" y2="14.5"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <div class="wrap">
+      <header class="page-header">
+        <h1 class="page-title">Code and Pipelines</h1>
+        <p class="page-lead">Mostly Python written to avoid doing the same FITS calibration or phase-diagram plot twice by hand.</p>
+      </header>
+
+      <div class="ledger">
+        <article class="ledger-row">
+          <div class="ledger-meta">
+            <div class="ledger-date">Solar physics</div>
+          </div>
+          <div class="ledger-body">
+            <h2>Project ALFEVEN</h2>
+            <p>Machine-learning solar wind speed predictor trained on spacecraft plasma measurements to forecast coronal mass ejections and shock arrival windows.</p>
+            <p class="ledger-topics">Python, scikit-learn, time-series modeling</p>
+            <a class="text-link" href="https://github.com/Asmitgupta30" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <div class="ledger-meta">
+            <div class="ledger-date">Exoplanets</div>
+          </div>
+          <div class="ledger-body">
+            <h2>ExoHab and ExoTide v1.1</h2>
+            <p>Habitable-zone boundary calculators, tidal circularization timescales, and synthetic transit light-curve routines for exoplanet demographics.</p>
+            <p class="ledger-topics">Python, Astropy, SciPy</p>
+            <a class="text-link" href="https://github.com/Asmitgupta30" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <div class="ledger-meta">
+            <div class="ledger-date">Observational astronomy</div>
+          </div>
+          <div class="ledger-body">
+            <h2>Auto-Photometry FITS Pipeline</h2>
+            <p>Batch CCD/FITS reduction handling bias and flat calibration, cosmic-ray rejection, and aperture photometry for faint optical targets.</p>
+            <p class="ledger-topics">Python, photutils, AstroImageJ</p>
+            <a class="text-link" href="https://github.com/Asmitgupta30" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="ledger-row">
+          <div class="ledger-meta">
+            <div class="ledger-date">Geoscience</div>
+          </div>
+          <div class="ledger-body">
+            <h2>Petrology Visualizer Suite</h2>
+            <p>Metamorphic and igneous petrology plotting scripts for geothermobarometry and mineral stability, used in departmental coursework at IISER Kolkata.</p>
+            <p class="ledger-topics">Python, phase equilibria plotting, mineralogy</p>
+            <a class="text-link" href="https://github.com/Asmitgupta30" target="_blank" rel="noopener noreferrer">View repository</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="yr">2026</span> Asmit Gupta, IISER Kolkata and NISER.</p>
+      <div class="footer-links">
+        <a href="index.html" class="text-link">Home</a>
+        <a href="cv.html" target="_blank" rel="noopener noreferrer" class="text-link">Interactive CV</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

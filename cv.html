@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curriculum Vitae — Asmit Gupta, IISER Kolkata and NISER</title>
+  <title>Curriculum Vitae: Asmit Gupta</title>
   <link rel="icon" type="image/jpeg" href="assets/images/profile/asmit-gupta.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,40 +76,6 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-    }
-
-    .cv-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 16px;
-      border-radius: 4px;
-      border: 1px solid var(--line-strong);
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text);
-      background: var(--bg-elevated);
-      transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .cv-btn:hover,
-    .cv-btn:focus-visible {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .cv-btn.primary {
-      background: var(--text);
-      border-color: var(--text);
-      color: #0c1017;
-      font-weight: 600;
-    }
-
-    .cv-btn.primary:hover,
-    .cv-btn.primary:focus-visible {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #0c1017;
     }
 
     .cv-section {
@@ -246,14 +212,6 @@
       margin: 18px 0 8px;
     }
 
-    .cv-footer {
-      border-top: 1px solid var(--line);
-      padding: 24px var(--gutter);
-      text-align: center;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
     @media (max-width: 720px) {
       .cv-skills-grid {
         grid-template-columns: 1fr;
@@ -268,7 +226,7 @@
 
       .cv-topbar,
       .cv-actions,
-      .cv-footer {
+      .site-footer {
         display: none !important;
       }
 
@@ -325,7 +283,7 @@
     <div class="wrap cv-topbar-inner">
       <a href="index.html" class="text-link">Back to main website</a>
       <div class="cv-topbar-meta">
-        <span>Updated November 2026</span>
+        <span>Updated December 2026</span>
         <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="text-link">Download PDF</a>
       </div>
     </div>
@@ -345,9 +303,9 @@
       </div>
 
       <div class="cv-actions">
-        <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="cv-btn primary">Download PDF</a>
-        <button type="button" onclick="window.print()" class="cv-btn">Print</button>
-        <a href="index.html" class="cv-btn">Home</a>
+        <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">Download PDF</a>
+        <button type="button" onclick="window.print()" class="btn-secondary">Print</button>
+        <a href="index.html" class="btn-secondary">Home</a>
       </div>
     </header>
 
@@ -393,7 +351,7 @@
 
       <article class="pub-item">
         <div class="pub-title">
-          (2) The Chemical Imprint of Accretion on Rocky-Planet Interiors: Explaining the Earth–Mars Dichotomy and Its Implications for Rocky Exoplanets
+          (2) The Chemical Imprint of Accretion on Rocky-Planet Interiors: Explaining the Earth-Mars Dichotomy and Its Implications for Rocky Exoplanets
         </div>
         <div class="pub-authors">
           <strong>Asmit Gupta</strong>, Liton Majumdar, Chandan K. Sahu, Sudipta Mridha, and Sneha Bhowmik
@@ -520,6 +478,7 @@
 
       <h3 class="cv-subhead">Conferences and Talks</h3>
       <ul class="cv-list">
+        <li><strong>Chemical Imprints of Planetary Accretion: From the Earth-Mars Dichotomy to the Diversity of Rocky Exoplanets:</strong> Annual Meeting of the Astronomical Society of India (ASI), February 2027.</li>
         <li><strong>PLUTO/OpenGadget3 Symposium 2026:</strong> Max Planck Institute for Astronomy (MPIA), Heidelberg (June 2026).</li>
         <li><strong>Exploring Exoplanets: The Journey to Discover New Frontiers and Habitable Worlds:</strong> ICTS, Bengaluru (March 2026).</li>
         <li><strong>Planet formation in a proto-planetary disk and observable signatures of star-planet interactions:</strong> Talk delivered on behalf of the Earth Club, IISER Kolkata (2026).</li>
@@ -568,7 +527,7 @@
     <section class="cv-section">
       <h2 class="cv-section-title">Extra-Curricular</h2>
       <ul class="cv-list">
-        <li><strong>Basketball Club, IISER Kolkata:</strong> Office Bearer (2023–2024); playing as Power Forward and Shooting Guard for the college team (2022 to present).</li>
+        <li><strong>Basketball Club, IISER Kolkata:</strong> Office Bearer (2023 to 2024); playing as Power Forward and Shooting Guard for the college team (2022 to present).</li>
         <li><strong>Taekwondo Instructor:</strong> Self-Defense Club, IISER Kolkata (2023 to present); competed at district and senior levels.</li>
         <li><strong>Cricket:</strong> Represented at the district level.</li>
         <li><strong>Student Mentorship and Teaching:</strong> Guiding competitive exam aspirants in physics, chemistry, and mathematics (Ek-Pehel and academic mentorship).</li>
@@ -577,9 +536,13 @@
     </section>
   </main>
 
-  <footer class="cv-footer">
-    <span>Asmit Gupta, IISER Kolkata and NISER (Last updated November 2026). </span>
-    <a href="index.html" class="text-link">Back to main website</a>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Asmit Gupta, IISER Kolkata and NISER (Last updated December 2026).</p>
+      <div class="footer-links">
+        <a href="index.html" class="text-link">Back to main website</a>
+      </div>
+    </div>
   </footer>
 
 </body>

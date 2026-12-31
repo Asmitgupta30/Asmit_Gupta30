@@ -3,45 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asmit Gupta — Planetary Interiors and Observational Astrophysics</title>
-  <meta name="description" content="Personal academic website of Asmit Gupta. Final year BS-MS student at IISER Kolkata, writing an MS thesis at NISER on stellar chemistry and rocky exoplanet mantles.">
+  <title>Asmit Gupta: Planetary Interiors and Observational Astrophysics</title>
+  <meta name="description" content="Personal academic website of Asmit Gupta. Final-year BS-MS student at IISER Kolkata, writing an MS thesis at NISER on stellar chemistry and rocky exoplanet mantles.">
   <meta name="theme-color" content="#0c1017">
   <link rel="icon" type="image/jpeg" href="assets/images/profile/asmit-gupta.jpg">
 
-  <!-- Open Graph and Social Cards -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Asmit Gupta — Planetary Interiors and Observational Astrophysics">
-  <meta property="og:description" content="Final year BS-MS student at IISER Kolkata, writing an MS thesis at NISER on stellar chemistry and rocky exoplanet mantles.">
+  <meta property="og:title" content="Asmit Gupta: Planetary Interiors and Observational Astrophysics">
+  <meta property="og:description" content="Final-year BS-MS student at IISER Kolkata, writing an MS thesis at NISER on stellar chemistry and rocky exoplanet mantles.">
   <meta property="og:image" content="assets/images/profile/asmit-gupta.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Asmit Gupta — Planetary Interiors and Observational Astrophysics">
-  <meta name="twitter:description" content="Final year BS-MS student at IISER Kolkata, writing an MS thesis at NISER on stellar chemistry and rocky exoplanet mantles.">
+  <meta name="twitter:title" content="Asmit Gupta: Planetary Interiors and Observational Astrophysics">
+  <meta name="twitter:description" content="Final-year BS-MS student at IISER Kolkata, writing an MS thesis at NISER on stellar chemistry and rocky exoplanet mantles.">
   <meta name="twitter:image" content="assets/images/profile/asmit-gupta.jpg">
 
-  <!-- Typography: Single Clean Scientific Sans (IBM Plex Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-  <!-- Core Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <a href="#about" class="skip-link">Skip to main content</a>
+  <a href="#directory" class="skip-link">Skip to navigation directory</a>
 
-  <!-- Top Navigation -->
   <header class="site-header" id="nav">
     <div class="wrap nav-inner">
-      <a href="#top" class="brand" aria-label="Asmit Gupta home">Asmit Gupta</a>
+      <a href="index.html" class="brand" aria-current="page">Asmit Gupta</a>
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links" id="navLinks">
-          <li><a href="#about">About</a></li>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#publications">Writing</a></li>
-          <li><a href="#tools">Code</a></li>
-          <li><a href="#life">Life</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="code.html">Code</a></li>
+          <li><a href="life.html">Life</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="photography.html">Photography</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
 
@@ -58,427 +55,114 @@
     </div>
   </header>
 
-  <!-- Full-Viewport Hero with Keplerian Disk and Star-Planet Interaction -->
-  <section class="hero" id="top">
-    <canvas id="field" aria-hidden="true"></canvas>
-    <div class="hero-scrim" aria-hidden="true"></div>
-
-    <div class="wrap hero-layout">
-      <div class="hero-top" id="heroTop">
-        <h1>Asmit Gupta</h1>
-        <p class="hero-tagline">From Questionable Astrophysics to Silicates?</p>
-      </div>
-
-      <div class="hero-bottom" id="heroBottom">
-        <div class="hero-intro">
-          <p class="hero-summary">
-            Geology major and physics minor studying how stellar chemistry shapes the mantle composition of rocky planets, tracking blazar variability with optical telescopes.
-          </p>
-          <div class="hero-actions">
-            <a href="#about" class="btn-primary">Read more about me</a>
-          </div>
-          <p class="hero-note">
-            <span id="statusText">Final year BS-MS at IISER Kolkata, currently writing my MS thesis at NISER.</span>
-            <button type="button" id="statusBtn" class="note-cycle">Another note</button>
-          </p>
-        </div>
-
-        <div class="hero-scale" aria-hidden="true">
-          <div class="scale-ruler" id="scaleRuler"></div>
-          <span class="scale-caption" id="scaleCaption">0.01 AU, GJ 486b orbit (P = 1.467 d)</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <main>
+    <section class="hero" id="top" aria-label="Star-planet magnetic interaction hero">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-    <!-- About -->
-    <section class="section" id="about">
-      <div class="wrap">
-        <h2 class="section-title">Astro-geo-chem?</h2>
+      <div class="wrap hero-layout">
+        <div class="hero-top" id="heroTop">
+          <h1>Asmit Gupta</h1>
+          <p class="hero-tagline">From Questionable Astrophysics to Silicates?</p>
+        </div>
 
-        <div class="about-grid">
-          <div class="about-prose">
-            <p class="lead">
-              I'm Asmit Gupta, a geology major who got curious about what stars have to say about rocks.
+        <div class="hero-bottom" id="heroBottom">
+          <div class="hero-intro">
+            <p class="hero-summary">
+              I study whether a star's composition says anything honest about the rocky planets orbiting it, reduce optical blazar photometry when the clouds cooperate, and keep a separate folder for everything that refuses to converge.
             </p>
-            <p>
-              I'm in my final year of the BS-MS at IISER Kolkata and currently writing my MS thesis at NISER, which is a polite way of saying I spend most of my days asking whether a star's chemistry can tell you what a planet is made of.
+            <div class="hero-actions">
+              <a href="about.html" class="btn-primary">Read profile</a>
+              <a href="research.html" class="btn-secondary">Research log</a>
+            </div>
+            <p class="hero-note">
+              <span id="statusText">Final year BS-MS at IISER Kolkata, writing my MS thesis at NISER.</span>
+              <button type="button" id="statusBtn" class="note-cycle">Another note</button>
             </p>
-            <p>
-              When I'm not waiting for thermodynamic models to converge, you'll usually find me cooking in my room or running the floor on the basketball court. Whatever sanity remains goes into moving in front of a mirror, ofc not for formal purposes.
-            </p>
-
-            <dl class="facts-list">
-              <div class="fact-row">
-                <dt>Current year</dt>
-                <dd>Final year (5th year) BS-MS Dual Degree</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Academic focus</dt>
-                <dd>Geological Sciences major, Physical Sciences minor</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Institutions</dt>
-                <dd>IISER Kolkata (Mohanpur) and NISER (Bhubaneswar)</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Recognitions</dt>
-                <dd>IAAC Gold Honour (94th percentile globally, 2023)</dd>
-              </div>
-            </dl>
           </div>
 
-          <figure class="about-portrait">
-            <img src="assets/images/profile/asmit-gupta.jpg" alt="Portrait of Asmit Gupta" width="2037" height="3622" loading="lazy">
-            <figcaption>Asmit Gupta, IISER Kolkata and NISER</figcaption>
-          </figure>
+          <div class="hero-controls">
+            <div class="sim-controls">
+              <button type="button" id="regimeBtn" class="sim-btn">Mode: Sub-Alfvénic wings (switch to bow shock)</button>
+              <button type="button" id="pauseBtn" class="sim-btn" aria-pressed="false">Pause</button>
+            </div>
+            <span class="sim-drag-hint">Drag background to tilt orbital plane</span>
+            <div class="hero-scale" aria-hidden="true">
+              <div class="scale-ruler" id="scaleRuler"></div>
+              <span class="scale-caption" id="scaleCaption">0.01 AU, GJ 486b orbit (P = 1.467 d)</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Research Experience -->
-    <section class="section" id="research">
+    <section class="home-directory" id="directory" aria-label="Site directory">
       <div class="wrap">
-        <h2 class="section-title">Research Experience</h2>
-
-        <div class="ledger">
-          <article class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">July 2025 to Present</div>
-              <div class="ledger-role">Researcher</div>
-            </div>
-            <div class="ledger-body">
-              <h3>Exoplanets and Planetary Formation Group</h3>
-              <p class="ledger-inst">National Institute of Science Education and Research (NISER), Bhubaneswar</p>
-              <p class="ledger-question">Can stellar devolatilization patterns predict the mantle mineralogy of rocky super-Earths?</p>
-              <ul class="plain-list">
-                <li>Planet formation and accretion dynamics in protoplanetary disks.</li>
-                <li>Modeling planetary and exoplanetary interiors and mantle profiles using stellar-abundance-informed devolatilization and thermodynamic equilibrium modeling.</li>
-                <li>Developed multi-variable and machine-learning models for exoplanetary properties.</li>
-              </ul>
-              <p class="ledger-topics">Topics: protoplanetary disks, mantle mineralogy, devolatilization, machine learning</p>
-            </div>
-          </article>
-
-          <article class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">May 2025 to Nov 2025</div>
-              <div class="ledger-role">Researcher</div>
-            </div>
-            <div class="ledger-body">
-              <h3>Astronomy and Astrophysics Division</h3>
-              <p class="ledger-inst">Physical Research Laboratory (PRL), Mt. Abu Observatory</p>
-              <p class="ledger-question">What do rapid optical flux variations reveal about relativistic blazar jet dynamics?</p>
-              <ul class="plain-list">
-                <li>Multiwavelength study of blazar variability using observational optical data from the 2.5 m telescope at the site.</li>
-                <li>Developed an automated pipeline for astronomical image processing and photometry.</li>
-              </ul>
-              <p class="ledger-topics">Topics: 2.5 m optical observations, blazar variability, aperture photometry, pipeline automation</p>
-            </div>
-          </article>
-
-          <article class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">May 2024 to Aug 2024</div>
-              <div class="ledger-role">Researcher</div>
-            </div>
-            <div class="ledger-body">
-              <h3>Department of Astronomy and Astrophysics</h3>
-              <p class="ledger-inst">Tata Institute of Fundamental Research (TIFR), Mumbai</p>
-              <p class="ledger-question">How do dark matter halos scale with supermassive black holes in large-scale structure evolution?</p>
-              <ul class="plain-list">
-                <li>Statistical analysis of SDSS-IV eBOSS data, covering galaxy clustering and two-point correlation functions in large-scale structure evolution.</li>
-                <li>Modeled dark matter halo mass functions and the relationship between supermassive black holes and their host dark matter halos.</li>
-              </ul>
-              <p class="ledger-topics">Topics: SDSS-IV eBOSS, two-point correlation functions, halo mass functions, cosmology</p>
-            </div>
-          </article>
-
-          <article class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">June 2024 to July 2024</div>
-              <div class="ledger-role">Researcher</div>
-            </div>
-            <div class="ledger-body">
-              <h3>Centre for High Energy Physics (C.H.E.P.)</h3>
-              <p class="ledger-inst">Indian Institute of Science (IISc), Bengaluru</p>
-              <p class="ledger-question">What is the local energy distribution of high-energy muons in high-energy physics datasets?</p>
-              <ul class="plain-list">
-                <li>Analyzed the D-muon spectrum using ROOT, examining local energy maxima as a function of number densities of high-energy muons and other subatomic particles.</li>
-              </ul>
-              <p class="ledger-topics">Topics: CERN ROOT, C++, muon spectrometry, particle physics</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Publications and Talks -->
-    <section class="section" id="publications">
-      <div class="wrap">
-        <h2 class="section-title">Publications and Talks</h2>
-
-        <!-- Single refereed paper link on the page -->
-        <article class="featured-paper">
-          <p class="paper-status">Accepted, <em>The Astrophysical Journal</em> (2026)</p>
-          <h3 class="paper-title">
-            Stellar Abundances as Probes of Rocky Exoplanet Interiors: The Mantle Composition and Mineralogy of GJ 486b
-          </h3>
-          <p class="paper-authors">
-            Harshit Krishna*, <strong>Asmit Gupta*</strong>, Sneha Bhowmik, Chandan K. Sahu, Sudipta Mridha, and Liton Majumdar (*joint first authors)
-          </p>
-          <p class="paper-summary">
-            Forward-modeling the interior structure, mantle mineralogy, and core-mass fraction of the nearby transiting super-Earth GJ 486b by devolatilizing high-resolution host star abundances and calculating high-pressure silicate phase equilibria.
-          </p>
-          <p class="paper-link-row">
-            <a href="https://doi.org/10.3847/1538-4357/ae9ba8" target="_blank" rel="noopener noreferrer" class="text-link">
-              Read paper via DOI (10.3847/1538-4357/ae9ba8)
+        <div class="dir-list">
+          <article class="dir-item">
+            <a href="about.html">
+              <h2>About</h2>
+              <p>Astro-geo-chem? Short background, institutions, and the non-academic hours.</p>
             </a>
-          </p>
-        </article>
-
-        <h3 class="subsection-title">Manuscripts in Review and Preparation</h3>
-        <div class="ledger compact">
-          <div class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">Submitted, ApJ</div>
-            </div>
-            <div class="ledger-body">
-              <h4>The Chemical Imprint of Accretion on Rocky-Planet Interiors</h4>
-              <p class="ledger-sub"><strong>A. Gupta</strong>, L. Majumdar, C. K. Sahu, S. Mridha, and S. Bhowmik. Explaining the Earth–Mars dichotomy and its implications for rocky exoplanets.</p>
-            </div>
-          </div>
-
-          <div class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">In preparation</div>
-            </div>
-            <div class="ledger-body">
-              <h4>A Self-Consistent Machine-Learning Framework for Inferring Mantle Composition</h4>
-              <p class="ledger-sub"><strong>A. Gupta</strong> and L. Majumdar. Inferring mantle composition and mineralogy of rocky exoplanets.</p>
-            </div>
-          </div>
-
-          <div class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">Submitted, ApJ</div>
-            </div>
-            <div class="ledger-body">
-              <h4>Impacts of the Interior-Outgassing Link on Secondary Atmosphere Formation</h4>
-              <p class="ledger-sub">S. Mridha, L. Majumdar, C. K. Sahu, <strong>A. Gupta</strong>, and S. Bhowmik. Incorporated with interior evolution.</p>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="subsection-title">Selected Talks and Symposia</h3>
-        <div class="ledger compact">
-          <div class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">2026</div>
-            </div>
-            <div class="ledger-body">
-              <h4>Planet formation in a proto-planetary disk and observable signatures of star-planet interactions</h4>
-              <p class="ledger-sub">Invited talk on behalf of the Earth Club, IISER Kolkata.</p>
-            </div>
-          </div>
-
-          <div class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">March 2026</div>
-            </div>
-            <div class="ledger-body">
-              <h4>From Stellar Chemistry to Planetary Interiors: A Machine-Learning Framework for Rocky Exoplanets</h4>
-              <p class="ledger-sub">Poster presentation at Exploring Exoplanets, ICTS Bengaluru.</p>
-            </div>
-          </div>
-
-          <div class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">June 2026</div>
-            </div>
-            <div class="ledger-body">
-              <h4>PLUTO and OpenGadget3 Symposium 2026</h4>
-              <p class="ledger-sub">Participant, Max Planck Institute for Astronomy (MPIA), Heidelberg.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Code and Pipelines -->
-    <section class="section" id="tools">
-      <div class="wrap">
-        <h2 class="section-title">Code and Pipelines</h2>
-
-        <div class="ledger">
-          <article class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">Solar physics</div>
-            </div>
-            <div class="ledger-body">
-              <h3>Project ALFEVEN</h3>
-              <p>Machine-learning solar wind speed predictor using multi-spacecraft plasma measurements to forecast interplanetary coronal mass ejections and geomagnetic shock arrival windows.</p>
-              <p class="ledger-topics">Built with Python, scikit-learn, and time-series modeling</p>
-              <a class="text-link" href="https://github.com/Asmitgupta30" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-            </div>
           </article>
-
-          <article class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">Exoplanets</div>
-            </div>
-            <div class="ledger-body">
-              <h3>ExoHab and ExoTide v1.1</h3>
-              <p>Computational suite for exoplanetary demographics, habitable-zone boundary calculations, tidal circularization timescales, and synthetic transit light-curve generation.</p>
-              <p class="ledger-topics">Built with Python, Astropy, and SciPy</p>
-              <a class="text-link" href="https://github.com/Asmitgupta30" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-            </div>
+          <article class="dir-item">
+            <a href="research.html">
+              <h2>Research</h2>
+              <p>Appointments at NISER, PRL Mt. Abu, TIFR Mumbai, and IISc Bengaluru.</p>
+            </a>
           </article>
-
-          <article class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">Observational astronomy</div>
-            </div>
-            <div class="ledger-body">
-              <h3>Auto-Photometry FITS Pipeline</h3>
-              <p>Automated pipeline for astronomical CCD and FITS image reduction, bias and flat calibration, cosmic-ray removal, and aperture photometry for faint targets.</p>
-              <p class="ledger-topics">Built with Python, photutils, and AstroImageJ</p>
-              <a class="text-link" href="https://github.com/Asmitgupta30" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-            </div>
+          <article class="dir-item">
+            <a href="writing.html">
+              <h2>Writing</h2>
+              <p>Refereed article, submitted manuscripts, conference talks, and posters.</p>
+            </a>
           </article>
-
-          <article class="ledger-row">
-            <div class="ledger-meta">
-              <div class="ledger-date">Geoscience</div>
-            </div>
-            <div class="ledger-body">
-              <h3>Petrology Visualizer Suite</h3>
-              <p>Metamorphic and igneous petrology visualizers for geothermobarometry and mineral phase stability, adopted for departmental coursework use at IISER Kolkata.</p>
-              <p class="ledger-topics">Built with Python, phase equilibria plotting, and mineralogy tools</p>
-              <a class="text-link" href="https://github.com/Asmitgupta30" target="_blank" rel="noopener noreferrer">View repository</a>
-            </div>
+          <article class="dir-item">
+            <a href="code.html">
+              <h2>Code</h2>
+              <p>Solar wind models, habitability scripts, FITS photometry, and petrology visualizers.</p>
+            </a>
+          </article>
+          <article class="dir-item">
+            <a href="life.html">
+              <h2>Life</h2>
+              <p>Basketball, Taekwondo instruction, teaching, cricket, dance, and hot charcoal.</p>
+            </a>
+          </article>
+          <article class="dir-item">
+            <a href="recipes.html">
+              <h2>Recipes</h2>
+              <p>Kinda my recipes, featuring House of Delhi-casies.</p>
+            </a>
+          </article>
+          <article class="dir-item">
+            <a href="photography.html">
+              <h2>Photography</h2>
+              <p>Albums sorted by skies, transit, and pebbles I refused to leave on the ground.</p>
+            </a>
+          </article>
+          <article class="dir-item">
+            <a href="contact.html">
+              <h2>Contact</h2>
+              <p>Email, GitHub, LinkedIn, and where to complain if a link breaks.</p>
+            </a>
           </article>
         </div>
       </div>
     </section>
-
-    <!-- Life Outside the Lab -->
-    <section class="section" id="life">
-      <div class="wrap">
-        <h2 class="section-title">Outside the Lab</h2>
-
-        <div class="life-grid">
-          <div class="life-prose">
-            <p>
-              As mentioned above, moving in front of a mirror is strictly off the record (and ofc not for formal purposes). Beyond that, I spend a fair amount of time on the basketball court as Power Forward and Shooting Guard for the IISER Kolkata team, instructing self-defense in Taekwondo, and mentoring students preparing for competitive science entrance exams and with Ek-Pehel.
-            </p>
-            <p>
-              I have also competed in district-level cricket and national-level dance competitions. On festival nights I occasionally end up managing charcoal around 400°C on tandoor duty, which turns out to be decent hands-on experience with high-temperature thermodynamics.
-            </p>
-          </div>
-
-          <dl class="facts-list life-facts">
-            <div class="fact-row">
-              <dt>Basketball</dt>
-              <dd>Power Forward and Shooting Guard, IISER Kolkata team (2022 to present)</dd>
-            </div>
-            <div class="fact-row">
-              <dt>Taekwondo</dt>
-              <dd>Instructor, Self-Defense Club, IISER Kolkata (2023 to present)</dd>
-            </div>
-            <div class="fact-row">
-              <dt>Teaching</dt>
-              <dd>Science and academic mentorship for entrance exams and Ek-Pehel</dd>
-            </div>
-            <div class="fact-row">
-              <dt>Other sports and arts</dt>
-              <dd>District-level cricket and national-level dance competitions</dd>
-            </div>
-          </dl>
-        </div>
-
-        <h3 class="subsection-title">Photography</h3>
-        <div class="photo-masonry">
-          <figure class="photo-figure">
-            <button type="button" class="photo-btn" data-full="assets/images/gallery/twilight-tranquility.jpg" data-caption="Twilight Tranquility" aria-label="Open Twilight Tranquility photograph">
-              <img src="assets/images/gallery/twilight-tranquility.jpg" alt="Twilight Tranquility" width="2268" height="4032" loading="lazy">
-            </button>
-            <figcaption>Twilight Tranquility</figcaption>
-          </figure>
-
-          <figure class="photo-figure">
-            <button type="button" class="photo-btn" data-full="assets/images/gallery/moonlit-serenity.jpg" data-caption="Moonlit Serenity" aria-label="Open Moonlit Serenity photograph">
-              <img src="assets/images/gallery/moonlit-serenity.jpg" alt="Moonlit Serenity" width="4032" height="2268" loading="lazy">
-            </button>
-            <figcaption>Moonlit Serenity</figcaption>
-          </figure>
-
-          <figure class="photo-figure">
-            <button type="button" class="photo-btn" data-full="assets/images/research/quartzarenite-sample.jpg" data-caption="Silicate Thin Section (IISER Kolkata)" aria-label="Open Silicate Thin Section photograph">
-              <img src="assets/images/research/quartzarenite-sample.jpg" alt="Silicate thin section specimen from IISER Kolkata" width="6000" height="4000" loading="lazy">
-            </button>
-            <figcaption>Silicate Thin Section (IISER Kolkata)</figcaption>
-          </figure>
-
-          <figure class="photo-figure">
-            <button type="button" class="photo-btn" data-full="assets/images/gallery/sunset-reverie.jpg" data-caption="Sunset Reverie" aria-label="Open Sunset Reverie photograph">
-              <img src="assets/images/gallery/sunset-reverie.jpg" alt="Sunset Reverie" width="2268" height="4032" loading="lazy">
-            </button>
-            <figcaption>Sunset Reverie</figcaption>
-          </figure>
-
-          <figure class="photo-figure">
-            <button type="button" class="photo-btn" data-full="assets/images/gallery/urban-perspectives.jpg" data-caption="Urban Perspectives" aria-label="Open Urban Perspectives photograph">
-              <img src="assets/images/gallery/urban-perspectives.jpg" alt="Urban Perspectives" width="2268" height="2900" loading="lazy">
-            </button>
-            <figcaption>Urban Perspectives</figcaption>
-          </figure>
-
-          <figure class="photo-figure">
-            <button type="button" class="photo-btn" data-full="assets/images/gallery/enigmatic-elements.jpg" data-caption="Enigmatic Elements" aria-label="Open Enigmatic Elements photograph">
-              <img src="assets/images/gallery/enigmatic-elements.jpg" alt="Enigmatic Elements" width="2268" height="4032" loading="lazy">
-            </button>
-            <figcaption>Enigmatic Elements</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section contact-section" id="contact">
-      <div class="wrap">
-        <h2 class="section-title">Get in Touch</h2>
-        <p class="contact-lead">
-          If you want to talk about planetary interiors, observational astronomy, or just say hello, feel free to send an email or find me on the links below.
-        </p>
-
-        <ul class="contact-links">
-          <li><a href="mailto:asmitgupta30@gmail.com" class="text-link">asmitgupta30@gmail.com</a></li>
-          <li><a href="https://github.com/Asmitgupta30" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a></li>
-          <li><a href="https://linkedin.com/in/asmit-gupta-45851a271" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a></li>
-          <li><a href="cv.html" target="_blank" rel="noopener noreferrer" class="text-link">Interactive CV</a></li>
-        </ul>
-
-        <footer class="site-footer">
-          <p>© <span id="yr">2026</span> Asmit Gupta, IISER Kolkata and NISER.</p>
-          <p>Static HTML, CSS, and canvas hosted on GitHub Pages.</p>
-        </footer>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Photography Lightbox Modal -->
-  <div id="photo-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-cap">
-    <div class="modal-box">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Close photograph viewer">Close</button>
-      <img id="modal-img" src="" alt="">
-      <p class="modal-cap" id="modal-cap"></p>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="yr">2026</span> Asmit Gupta, IISER Kolkata and NISER.</p>
+      <div class="footer-links">
+        <a href="cv.html" target="_blank" rel="noopener noreferrer" class="text-link">Interactive CV</a>
+        <a href="contact.html" class="text-link">Contact</a>
+      </div>
     </div>
-  </div>
+  </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/simulation.js"></script>
 </body>
 </html>
