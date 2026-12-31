@@ -50,6 +50,51 @@
         <p class="page-lead">Mostly Python written to avoid doing the same FITS calibration or phase-diagram plot twice by hand.</p>
       </header>
 
+      <!-- Top Feature: Planet Formation in a Disk to Dissected Rocky Interior -->
+      <section class="evo-section" id="planet-evolution" aria-labelledby="evoTitle">
+        <h2 class="subsection-title" id="evoTitle" style="margin-top: 0;">Planet Formation and Interior Cutaway</h2>
+        <div class="gibbs-stage">
+          <div class="evo-canvas-wrap" aria-label="Interactive 4-stage planet formation in a protoplanetary disk and dissected rocky interior">
+            <canvas id="evoCanvas"></canvas>
+          </div>
+          <div class="evo-bar">
+            <div class="evo-stages" role="group" aria-label="Evolution stage">
+              <button type="button" class="sim-btn is-active" data-evo-stage="0" aria-pressed="true">Disk pebbles</button>
+              <button type="button" class="sim-btn" data-evo-stage="1" aria-pressed="false">Accretion and gap</button>
+              <button type="button" class="sim-btn" data-evo-stage="2" aria-pressed="false">Differentiation</button>
+              <button type="button" class="sim-btn" data-evo-stage="3" aria-pressed="false">Cutaway interior</button>
+            </div>
+            <div class="gibbs-controls">
+              <button type="button" id="evoAutoBtn" class="sim-btn" aria-pressed="true">Auto-cycle: On</button>
+              <button type="button" id="evoPlayBtn" class="sim-btn" aria-pressed="false">Pause</button>
+            </div>
+          </div>
+          <p class="evo-caption" id="evoCaption">
+            Stage 1 (Disk pebbles): Micron dust grows into pebbles and drifts inward along pressure gradients inside a tilted Keplerian disk.
+          </p>
+        </div>
+
+        <dl class="facts-list evo-layers">
+          <div class="fact-row">
+            <dt>Basaltic crust</dt>
+            <dd>Thin cooled silicate shell left at the top once surface melting subsides.</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Upper mantle</dt>
+            <dd>Silicate rock dominated by olivine and pyroxene at moderate pressures.</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Lower mantle</dt>
+            <dd>High-pressure silicate phases such as bridgmanite and ferropericlase, shaped by host-star Mg/Si and Fe/Si.</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Core (outer and inner)</dt>
+            <dd>Dense metallic iron-nickel alloy that sank during the magma ocean phase, leaving a molten outer shell around a solid inner center.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <h2 class="subsection-title">Selected Repositories and Tools</h2>
       <div class="ledger">
         <article class="ledger-row">
           <div class="ledger-meta">
@@ -137,6 +182,7 @@
   </footer>
 
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/planet-evo.js"></script>
   <script src="assets/js/gibbs-sim.js"></script>
 </body>
 </html>

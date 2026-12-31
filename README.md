@@ -10,7 +10,7 @@ Hosted via GitHub Pages: `https://asmitgupta30.github.io/Asmit_Gupta30/`
 - `about.html`: Introduction (`Astro-geo-chem?`), academic summary, and campus photograph.
 - `research.html`: Research appointments at NISER, PRL Mt. Abu Observatory, TIFR Mumbai, and IISc Bengaluru.
 - `writing.html`: Accepted *ApJ* article (Harshit Krishna*, Asmit Gupta*, joint first authors) with single DOI link, submitted manuscripts, and conference talks (including ASI February 2027).
-- `code.html`: Project ALFEVEN, ExoHab and ExoTide v1.1, Auto-Photometry FITS Pipeline, Petrology Visualizer Suite, and interactive 3D ΔG(P, T) wave and convex optimization visualizer (`assets/js/gibbs-sim.js`).
+- `code.html`: Interactive planet formation to cutaway interior visualizer (`assets/js/planet-evo.js`), Project ALFEVEN, ExoHab and ExoTide v1.1, Auto-Photometry FITS Pipeline, Petrology Visualizer Suite, and interactive 3D ΔG(P, T) wave and convex optimization visualizer (`assets/js/gibbs-sim.js`).
 - `life.html`: Basketball, Taekwondo instruction, teaching, cricket, dance, and cooking.
 - `recipes.html`: Kinda My Recipes, featuring House of Delhi-casies (draft slots ready for real write-ups).
 - `photography.html`: Multi-album photography viewer driven by `assets/js/albums.js` with keyboard-accessible lightbox navigation.

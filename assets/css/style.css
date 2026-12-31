@@ -448,7 +448,8 @@ button {
 }
 
 .sim-btn:hover,
-.sim-btn:focus-visible {
+.sim-btn:focus-visible,
+.sim-btn.is-active {
   color: var(--accent);
   text-decoration-color: var(--accent);
 }
@@ -496,10 +497,13 @@ button {
 .dir-item {
   border-bottom: 1px solid var(--line);
   padding-block: 20px;
+  display: flex;
+  align-items: center;
 }
 
 .dir-item a {
   display: block;
+  width: 100%;
 }
 
 .dir-item h2 {
@@ -810,6 +814,53 @@ button {
   font-size: 0.92rem;
   color: var(--muted);
   max-width: 68ch;
+}
+
+/* ---------- Planet Formation and Dissected Cutaway Module (Code Page) ---------- */
+.evo-section {
+  margin-bottom: clamp(40px, 5.5vw, 60px);
+}
+
+.evo-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 46vw, 500px);
+  overflow: hidden;
+}
+
+#evoCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.evo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+}
+
+.evo-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.evo-caption {
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.evo-layers {
+  margin-top: 24px;
 }
 
 /* ---------- Convex Optimization and Gibbs Free Energy Module (Code Page) ---------- */
