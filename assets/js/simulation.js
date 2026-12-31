@@ -70,17 +70,17 @@
   let flareArcs = [];
 
   const STAR_PALETTE = [
-    '218, 232, 250',
-    '242, 246, 252',
-    '246, 224, 198',
-    '229, 178, 136'
+    '212, 234, 228',
+    '238, 244, 242',
+    '232, 222, 198',
+    '214, 182, 134'
   ];
 
   const DUST_PALETTE = [
-    [217, 140, 88],
-    [194, 168, 138],
-    [128, 169, 143],
-    [176, 194, 218]
+    [201, 162, 107],
+    [176, 192, 182],
+    [115, 182, 156],
+    [122, 176, 201]
   ];
 
   function clamp(val, min, max) {
@@ -186,10 +186,10 @@
       star.y,
       Math.hypot(state.W, state.H) * 0.75
     );
-    skyGrad.addColorStop(0, '#182132');
-    skyGrad.addColorStop(0.32, '#101622');
-    skyGrad.addColorStop(0.7, '#0c1017');
-    skyGrad.addColorStop(1, '#090c12');
+    skyGrad.addColorStop(0, '#182624');
+    skyGrad.addColorStop(0.32, '#111a19');
+    skyGrad.addColorStop(0.7, '#0d1312');
+    skyGrad.addColorStop(1, '#090e0d');
     bctx.fillStyle = skyGrad;
     bctx.fillRect(0, 0, state.W, state.H);
 
@@ -199,9 +199,9 @@
     bctx.rotate(-0.42);
     const bandH = Math.max(140, state.H * 0.32);
     const band = bctx.createLinearGradient(0, -bandH, 0, bandH);
-    band.addColorStop(0, 'rgba(128, 169, 143, 0)');
-    band.addColorStop(0.5, 'rgba(110, 140, 180, 0.045)');
-    band.addColorStop(1, 'rgba(128, 169, 143, 0)');
+    band.addColorStop(0, 'rgba(115, 182, 156, 0)');
+    band.addColorStop(0.5, 'rgba(115, 168, 158, 0.055)');
+    band.addColorStop(1, 'rgba(115, 182, 156, 0)');
     bctx.fillStyle = band;
     bctx.fillRect(-state.W, -bandH, state.W * 2, bandH * 2);
     bctx.restore();
@@ -237,11 +237,11 @@
 
     // Quadratic limb-darkened M-dwarf photosphere
     const photo = sctx.createRadialGradient(cx - radius * 0.2, cy - radius * 0.2, radius * 0.05, cx, cy, radius);
-    photo.addColorStop(0, '#fff5e6');
-    photo.addColorStop(0.28, '#f0be88');
-    photo.addColorStop(0.62, '#cc733d');
-    photo.addColorStop(0.88, '#8d3b1b');
-    photo.addColorStop(1, '#58210f');
+    photo.addColorStop(0, '#fff7e4');
+    photo.addColorStop(0.3, '#e6c893');
+    photo.addColorStop(0.64, '#be8e54');
+    photo.addColorStop(0.89, '#7f542a');
+    photo.addColorStop(1, '#4c2f15');
 
     sctx.save();
     sctx.beginPath();
@@ -388,17 +388,17 @@
     ctx.scale(1, scaleY);
 
     const continuum = ctx.createRadialGradient(0, 0, star.r * 1.4, 0, 0, star.outerDiskR);
-    continuum.addColorStop(0, 'rgba(217, 140, 88, 0.1)');
-    continuum.addColorStop(0.25, 'rgba(186, 142, 112, 0.05)');
-    continuum.addColorStop(0.65, 'rgba(128, 169, 143, 0.025)');
-    continuum.addColorStop(1, 'rgba(12, 16, 23, 0)');
+    continuum.addColorStop(0, 'rgba(201, 162, 107, 0.1)');
+    continuum.addColorStop(0.25, 'rgba(146, 178, 164, 0.055)');
+    continuum.addColorStop(0.65, 'rgba(115, 182, 156, 0.03)');
+    continuum.addColorStop(1, 'rgba(13, 19, 18, 0)');
     ctx.fillStyle = continuum;
     ctx.beginPath();
     ctx.arc(0, 0, star.outerDiskR, 0, TWO_PI);
     ctx.fill();
 
     // Subtle cleared orbital lane around GJ 486b
-    ctx.strokeStyle = 'rgba(10, 14, 21, 0.36)';
+    ctx.strokeStyle = 'rgba(11, 16, 15, 0.4)';
     ctx.lineWidth = clamp(planet.a * 0.19, 18, 42);
     ctx.beginPath();
     ctx.arc(0, 0, planet.a, 0, TWO_PI);
@@ -431,8 +431,8 @@
         else ctx.lineTo(x, y);
       }
       ctx.strokeStyle = state.regime === 'sub'
-        ? 'rgba(217, 140, 88, 0.055)'
-        : 'rgba(130, 178, 224, 0.065)';
+        ? 'rgba(201, 162, 107, 0.058)'
+        : 'rgba(122, 176, 201, 0.07)';
       ctx.stroke();
     }
 
@@ -457,8 +457,8 @@
 
       const fade = Math.sin(d0 * Math.PI);
       ctx.strokeStyle = state.regime === 'sub'
-        ? `rgba(229, 166, 118, ${wp.alpha * fade})`
-        : `rgba(148, 194, 232, ${wp.alpha * fade})`;
+        ? `rgba(214, 180, 128, ${wp.alpha * fade})`
+        : `rgba(122, 176, 201, ${wp.alpha * fade})`;
       ctx.lineWidth = state.regime === 'sub' ? 1.0 : 1.15;
       ctx.beginPath();
       ctx.moveTo(x0, y0);
@@ -564,10 +564,10 @@
 
     // Outer corona wash
     const corona = ctx.createRadialGradient(star.x, star.y, star.r * 0.55, star.x, star.y, star.r * 4.2);
-    corona.addColorStop(0, 'rgba(240, 174, 118, 0.4)');
-    corona.addColorStop(0.28, 'rgba(217, 140, 88, 0.16)');
-    corona.addColorStop(0.65, 'rgba(170, 86, 40, 0.045)');
-    corona.addColorStop(1, 'rgba(170, 86, 40, 0)');
+    corona.addColorStop(0, 'rgba(224, 190, 134, 0.36)');
+    corona.addColorStop(0.28, 'rgba(201, 162, 107, 0.14)');
+    corona.addColorStop(0.65, 'rgba(115, 162, 140, 0.045)');
+    corona.addColorStop(1, 'rgba(115, 162, 140, 0)');
     ctx.fillStyle = corona;
     ctx.beginPath();
     ctx.arc(star.x, star.y, star.r * 4.2, 0, TWO_PI);
@@ -807,10 +807,10 @@
     const dayY = planet.y - Math.sin(sunAngle) * planet.size * 0.45;
 
     const pGrad = ctx.createRadialGradient(dayX, dayY, planet.size * 0.1, planet.x, planet.y, planet.size);
-    pGrad.addColorStop(0, '#ffe3be');
-    pGrad.addColorStop(0.45, '#d48d63');
-    pGrad.addColorStop(0.75, '#4c5261');
-    pGrad.addColorStop(1, '#181e2a');
+    pGrad.addColorStop(0, '#f5e8c9');
+    pGrad.addColorStop(0.45, '#c9a26b');
+    pGrad.addColorStop(0.75, '#41504c');
+    pGrad.addColorStop(1, '#131c1a');
 
     ctx.beginPath();
     ctx.arc(planet.x, planet.y, planet.size, 0, TWO_PI);
@@ -848,7 +848,7 @@
     if (bgCanvas) {
       ctx.drawImage(bgCanvas, 0, 0, state.W, state.H);
     } else {
-      ctx.fillStyle = '#0c1017';
+      ctx.fillStyle = '#0d1312';
       ctx.fillRect(0, 0, state.W, state.H);
     }
 

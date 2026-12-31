@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Code: Asmit Gupta</title>
-  <meta name="description" content="Scientific scripts, photometry pipelines, and petrology visualizers written by Asmit Gupta.">
-  <meta name="theme-color" content="#0c1017">
+  <meta name="description" content="Scientific scripts, photometry pipelines, petrology visualizers, and convex optimization for Gibbs free energy minimization.">
+  <meta name="theme-color" content="#0d1312">
   <link rel="icon" type="image/jpeg" href="assets/images/profile/asmit-gupta.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
         </ul>
       </nav>
       <div class="nav-right">
-        <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="nav-cv" aria-label="Download official CV PDF">CV (PDF)</a>
+        <a href="https://drive.google.com/file/d/1L8p-ZSPqkvGvhIxqZtu8E2f-V_ZX-ONF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="nav-cv" aria-label="Open official CV PDF on Google Drive (access required)">CV (PDF)</a>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
             <line class="line-top" x1="3" y1="5.5" x2="17" y2="5.5"></line>
@@ -99,6 +99,30 @@
           </div>
         </article>
       </div>
+
+      <!-- Concise Convex Optimization Section + Live 3D Delta-G(P, T) Surface -->
+      <section class="opt-section" id="convex-optimization" aria-labelledby="optTitle">
+        <h2 class="subsection-title" id="optTitle" style="margin-top: 0;">Convex Optimization</h2>
+        <div class="opt-copy">
+          <p>
+            At fixed pressure (P) and temperature (T), a planetary mantle settles into the phase assemblage that minimizes total Gibbs free energy (ΔG). When the energy surface develops non-convex ripples, the lower convex hull defines the stable tangent mixture instead of trapping the solver in a local dip.
+          </p>
+        </div>
+
+        <div class="gibbs-stage">
+          <div class="gibbs-canvas-wrap" aria-label="Interactive 3D Gibbs free energy wave surface with lower convex hull">
+            <canvas id="gibbsCanvas"></canvas>
+          </div>
+          <div class="gibbs-bar">
+            <span class="gibbs-readout" id="gibbsReadout">Global minimum loading</span>
+            <div class="gibbs-controls">
+              <button type="button" id="toggleHullBtn" class="sim-btn" aria-pressed="true">Hide convex hull</button>
+              <button type="button" id="togglePauseBtn" class="sim-btn" aria-pressed="false">Pause</button>
+              <span>Drag to rotate</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -113,5 +137,6 @@
   </footer>
 
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/gibbs-sim.js"></script>
 </body>
 </html>

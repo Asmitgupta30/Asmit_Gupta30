@@ -5,20 +5,20 @@
    ========================================================================== */
 
 :root {
-  --bg: #0c1017;
-  --bg-elevated: #121722;
-  --surface: #161c28;
-  --line: rgba(214, 222, 235, 0.14);
-  --line-strong: rgba(214, 222, 235, 0.28);
+  --bg: #0d1312;
+  --bg-elevated: #131c1a;
+  --surface: #182320;
+  --line: rgba(214, 228, 222, 0.14);
+  --line-strong: rgba(214, 228, 222, 0.28);
 
-  --text: #e6ebf2;
-  --text-secondary: #bcc6d6;
-  --muted: #8f9db2;
+  --text: #e8eeec;
+  --text-secondary: #bed0ca;
+  --muted: #8ca59d;
 
-  --accent: #d98c58;
-  --accent-hover: #e5a070;
-  --sage: #80a98f;
-  --wind-blue: #94c2e8;
+  --accent: #c9a26b;
+  --accent-hover: #dcb884;
+  --sage: #73b69c;
+  --wind-blue: #7ab0c9;
 
   --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --max-width: 1440px;
@@ -76,7 +76,7 @@ button {
 
 ::selection {
   background: var(--accent);
-  color: #0c1017;
+  color: #0d1312;
 }
 
 :focus-visible {
@@ -91,7 +91,7 @@ button {
   left: 16px;
   z-index: 200;
   background: var(--accent);
-  color: #0c1017;
+  color: #0d1312;
   font-weight: 600;
   font-size: 0.9rem;
   padding: 10px 16px;
@@ -115,7 +115,7 @@ button {
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
-  text-decoration-color: rgba(217, 140, 88, 0.5);
+  text-decoration-color: rgba(201, 162, 107, 0.52);
   transition: color 0.18s ease, text-decoration-color 0.18s ease;
 }
 
@@ -132,7 +132,7 @@ button {
   padding: 10px 20px;
   border-radius: 4px;
   background: var(--text);
-  color: #0c1017;
+  color: #0d1312;
   font-size: 0.92rem;
   font-weight: 600;
   border: 1px solid var(--text);
@@ -143,7 +143,7 @@ button {
 .btn-primary:focus-visible {
   background: var(--accent);
   border-color: var(--accent);
-  color: #0c1017;
+  color: #0d1312;
 }
 
 .btn-secondary {
@@ -174,25 +174,25 @@ button {
   right: 0;
   z-index: 50;
   height: 64px;
-  background: rgba(12, 16, 23, 0.42);
+  background: rgba(13, 19, 18, 0.44);
   border-bottom: 1px solid transparent;
   transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
 .site-header.solid {
-  background: rgba(12, 16, 23, 0.96);
+  background: rgba(13, 19, 18, 0.96);
   border-bottom-color: var(--line);
 }
 
 .site-header.scrolled {
-  background: rgba(12, 16, 23, 0.95);
+  background: rgba(13, 19, 18, 0.95);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom-color: var(--line);
 }
 
 .site-header.menu-open {
-  background: #0c1017;
+  background: #0d1312;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   border-bottom-color: var(--line-strong);
@@ -256,7 +256,7 @@ button {
   font-weight: 500;
   color: var(--text);
   white-space: nowrap;
-  background: rgba(12, 16, 23, 0.55);
+  background: rgba(13, 19, 18, 0.58);
   transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
 }
 
@@ -264,7 +264,7 @@ button {
 .nav-cv:focus-visible {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(18, 23, 34, 0.92);
+  background: rgba(19, 28, 26, 0.94);
 }
 
 .menu-btn {
@@ -332,8 +332,8 @@ button {
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(to right, rgba(12, 16, 23, 0.66) 0%, rgba(12, 16, 23, 0.24) 40%, transparent 68%),
-    linear-gradient(to bottom, rgba(12, 16, 23, 0.56) 0%, transparent 18%, transparent 78%, var(--bg) 100%);
+    linear-gradient(to right, rgba(13, 19, 18, 0.68) 0%, rgba(13, 19, 18, 0.24) 40%, transparent 68%),
+    linear-gradient(to bottom, rgba(13, 19, 18, 0.56) 0%, transparent 18%, transparent 78%, var(--bg) 100%);
 }
 
 .hero-layout {
@@ -414,7 +414,7 @@ button {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(217, 140, 88, 0.5);
+  text-decoration-color: rgba(201, 162, 107, 0.52);
   padding: 2px 0;
 }
 
@@ -812,6 +812,74 @@ button {
   max-width: 68ch;
 }
 
+/* ---------- Convex Optimization and Gibbs Free Energy Module (Code Page) ---------- */
+.opt-section {
+  margin-top: clamp(44px, 6vw, 68px);
+  padding-top: clamp(32px, 4.5vw, 48px);
+  border-top: 1px solid var(--line-strong);
+}
+
+.opt-copy {
+  max-width: 72ch;
+  margin-bottom: 24px;
+}
+
+.opt-copy p {
+  font-size: 0.99rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.gibbs-stage {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+
+.gibbs-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 54vw, 560px);
+  cursor: grab;
+  overflow: hidden;
+}
+
+.gibbs-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+#gibbsCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gibbs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gibbs-readout {
+  color: var(--text-secondary);
+}
+
+.gibbs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
 /* ---------- Photography Albums Page ---------- */
 .albums-grid {
   display: grid;
@@ -932,7 +1000,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(7, 10, 15, 0.95);
+  background: rgba(8, 12, 11, 0.95);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1052,7 +1120,7 @@ button {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: #0c1017;
+    background: #0d1312;
     border-bottom: 1px solid var(--line-strong);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
     padding: 8px var(--gutter) 16px;
@@ -1097,7 +1165,7 @@ button {
 @media (max-width: 820px) {
   .hero-scrim {
     background:
-      linear-gradient(to bottom, rgba(12, 16, 23, 0.72) 0%, rgba(12, 16, 23, 0.22) 26%, transparent 45%, rgba(12, 16, 23, 0.68) 76%, var(--bg) 100%);
+      linear-gradient(to bottom, rgba(13, 19, 18, 0.72) 0%, rgba(13, 19, 18, 0.22) 26%, transparent 45%, rgba(13, 19, 18, 0.68) 76%, var(--bg) 100%);
   }
 
   .hero-layout {
